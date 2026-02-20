@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KodNest Premium Build System — Demo</title>
+    <link rel="stylesheet" href="design-system/tokens.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--text-body-size);
+            line-height: var(--text-body-line);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+        }
+
+        /* ─── Top Bar ─── */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) var(--space-lg);
+            border-bottom: var(--card-border);
+        }
+
+        .top-bar__project {
+            font-weight: 500;
+        }
+
+        .top-bar__progress {
+            font-size: 0.875rem;
+            color: rgba(17, 17, 17, 0.6);
+        }
+
+        .top-bar__status {
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            background-color: rgba(17, 17, 17, 0.06);
+        }
+
+        .top-bar__status--in-progress {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--color-accent);
+        }
+
+        /* ─── Context Header ─── */
+        .context-header {
+            padding: var(--space-xl) var(--space-lg) var(--space-lg);
+            max-width: var(--text-measure-max);
+        }
+
+        .context-header__headline {
+            font-family: var(--font-serif);
+            font-size: var(--text-h1-size);
+            line-height: var(--text-heading-line);
+            letter-spacing: var(--text-heading-spacing);
+            margin-bottom: var(--space-lg);
+        }
+
+        .context-header__subtext {
+            font-size: 1rem;
+            color: rgba(17, 17, 17, 0.7);
+        }
+
+        /* ─── Main Layout ─── */
+        .main-layout {
+            display: flex;
+            gap: var(--layout-gap);
+            padding: 0 var(--space-lg) var(--space-xl);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ─── Primary Workspace ─── */
+        .workspace {
+            width: var(--layout-workspace-width);
+        }
+
+        .card {
+            border: var(--card-border);
+            border-radius: var(--radius);
+            padding: var(--space-md);
+            background-color: var(--color-bg);
+            margin-bottom: var(--space-md);
+        }
+
+        .card__title {
+            font-family: var(--font-serif);
+            font-size: var(--text-h3-size);
+            line-height: var(--text-heading-line);
+            letter-spacing: var(--text-heading-spacing);
+            margin-bottom: var(--space-md);
+        }
+
+        /* ─── Secondary Panel ─── */
+        .panel {
+            width: var(--layout-panel-width);
+        }
+
+        .panel__section {
+            margin-bottom: var(--space-lg);
+        }
+
+        .panel__title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-sm);
+            color: rgba(17, 17, 17, 0.6);
+        }
+
+        .panel__explanation {
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-md);
+        }
+
+        .prompt-box {
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            background-color: rgba(17, 17, 17, 0.04);
+            border: var(--card-border);
+            border-radius: var(--radius);
+            padding: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            word-break: break-all;
+        }
+
+        /* ─── Buttons ─── */
+        .btn {
+            display: inline-block;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color var(--transition-duration) var(--transition-ease),
+                        color var(--transition-duration) var(--transition-ease);
+            margin-right: var(--space-xs);
+            margin-bottom: var(--space-xs);
+        }
+
+        .btn--primary {
+            background-color: var(--btn-primary-bg);
+            color: var(--btn-primary-text);
+        }
+
+        .btn--primary:hover {
+            background-color: var(--btn-primary-hover-bg);
+        }
+
+        .btn--secondary {
+            background-color: transparent;
+            border: var(--btn-secondary-border);
+            color: var(--btn-secondary-text);
+        }
+
+        .btn--secondary:hover {
+            background-color: var(--btn-secondary-hover-bg);
+        }
+
+        /* ─── Inputs ─── */
+        .input {
+            width: 100%;
+            padding: var(--space-sm);
+            border: var(--input-border);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            transition: border-color var(--transition-duration) var(--transition-ease);
+            margin-bottom: var(--space-sm);
+        }
+
+        .input:focus {
+            outline: none;
+            border: var(--input-border-focus);
+        }
+
+        /* ─── Proof Footer ─── */
+        .proof-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--color-bg);
+            border-top: var(--card-border);
+            padding: var(--space-md) var(--space-lg);
+        }
+
+        .proof-footer__checklist {
+            display: flex;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .proof-footer__item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.9375rem;
+        }
+
+        .proof-footer__checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* ─── Empty State ─── */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-xl);
+            color: rgba(17, 17, 17, 0.6);
+        }
+
+        .empty-state__action {
+            margin-top: var(--space-md);
+        }
+
+        /* ─── Error State ─── */
+        .error-state {
+            padding: var(--space-md);
+            border-left: 3px solid var(--color-accent);
+            background-color: rgba(139, 0, 0, 0.05);
+            margin-bottom: var(--space-md);
+        }
+
+        .error-state__title {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .error-state__message {
+            font-size: 0.9375rem;
+            color: rgba(17, 17, 17, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar__project">Project Name</div>
+        <div class="top-bar__progress">Step 2 / 5</div>
+        <div class="top-bar__status top-bar__status--in-progress">In Progress</div>
+    </div>
+
+    <!-- Context Header -->
+    <div class="context-header">
+        <h1 class="context-header__headline">Build Your Feature</h1>
+        <p class="context-header__subtext">Define the core functionality and user interactions for this step.</p>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Primary Workspace (70%) -->
+        <div class="workspace">
+            <div class="card">
+                <h2 class="card__title">Feature Definition</h2>
+                <p>This is where the main product interaction happens. Clean cards, predictable components, no crowding.</p>
+            </div>
+
+            <div class="card">
+                <h2 class="card__title">Input Example</h2>
+                <input type="text" class="input" placeholder="Enter feature name">
+                <input type="text" class="input" placeholder="Enter description">
+            </div>
+
+            <div class="error-state">
+                <div class="error-state__title">Something went wrong</div>
+                <div class="error-state__message">The API request failed. Check your connection and try again.</div>
+            </div>
+
+            <div class="empty-state">
+                <p>No items yet.</p>
+                <div class="empty-state__action">
+                    <button class="btn btn--primary">Add Your First Item</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Panel (30%) -->
+        <div class="panel">
+            <div class="panel__section">
+                <div class="panel__title">Step Explanation</div>
+                <p class="panel__explanation">This step helps you define the core functionality. Be specific about what users can do.</p>
+            </div>
+
+            <div class="panel__section">
+                <div class="panel__title">Copyable Prompt</div>
+                <div class="prompt-box">Create a user dashboard with analytics widgets</div>
+                <button class="btn btn--secondary">Copy</button>
+            </div>
+
+            <div class="panel__section">
+                <div class="panel__title">Actions</div>
+                <button class="btn btn--primary">Build in Lovable</button>
+                <button class="btn btn--secondary">It Worked</button>
+                <button class="btn btn--secondary">Error</button>
+                <button class="btn btn--secondary">Add Screenshot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Proof Footer -->
+    <div class="proof-footer">
+        <div class="proof-footer__checklist">
+            <label class="proof-footer__item">
+                <input type="checkbox" class="proof-footer__checkbox">
+                <span>UI Built</span>
+            </label>
+            <label class="proof-footer__item">
+                <input type="checkbox" class="proof-footer__checkbox">
+                <span>Logic Working</span>
+            </label>
+            <label class="proof-footer__item">
+                <input type="checkbox" class="proof-footer__checkbox">
+                <span>Test Passed</span>
+            </label>
+            <label class="proof-footer__item">
+                <input type="checkbox" class="proof-footer__checkbox">
+                <span>Deployed</span>
+            </label>
+        </div>
+    </div>
+</body>
+</html>

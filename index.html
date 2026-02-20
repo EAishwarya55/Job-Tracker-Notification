@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Notification Tracker — KodNest</title>
+    <link rel="stylesheet" href="design-system/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="nav">
+        <div class="nav__container">
+            <div class="nav__brand">Job Tracker</div>
+
+            <!-- Desktop Navigation -->
+            <ul class="nav__links" id="navLinks">
+                <li><a href="#/dashboard" class="nav__link" data-route="/dashboard">Dashboard</a></li>
+                <li><a href="#/saved" class="nav__link" data-route="/saved">Saved</a></li>
+                <li><a href="#/digest" class="nav__link" data-route="/digest">Digest</a></li>
+                <li><a href="#/settings" class="nav__link" data-route="/settings">Settings</a></li>
+                <li><a href="#/proof" class="nav__link" data-route="/proof">Proof</a></li>
+                <li><a href="#/jt/07-test" class="nav__link" data-route="/jt/07-test">Test Tracker</a></li>
+            </ul>
+
+            <!-- Mobile Hamburger Button -->
+            <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="nav__toggle-icon"></span>
+                <span class="nav__toggle-icon"></span>
+                <span class="nav__toggle-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main" id="mainContent">
+        <!-- Content will be rendered here by router -->
+    </main>
+
+    <!-- Job Modal -->
+    <div id="jobModal" class="modal">
+        <div class="modal__backdrop" onclick="closeJobModal()"></div>
+        <div class="modal__dialog" id="jobModalDialog"></div>
+    </div>
+
+    <script src="jobs-data.js"></script>
+    <script src="router.js"></script>
+</body>
+
+</html>

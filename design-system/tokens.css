@@ -1,0 +1,58 @@
+/**
+ * KodNest Premium Build System — Design Tokens
+ * Calm, intentional, coherent, confident.
+ * Use these tokens only. No arbitrary values.
+ */
+
+:root {
+  /* ─── Color (max 4 in use) ─── */
+  --color-bg: #F7F6F3;
+  --color-text: #111111;
+  --color-accent: #8B0000;
+  --color-success: #4a5d4a;
+  --color-warning: #8a7a4a;
+
+  /* ─── Typography ─── */
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-body-size: 1rem;      /* 16px; use 1.125rem for 18px where needed */
+  --text-body-line: 1.65;
+  --text-measure-max: 720px;
+
+  --text-h1-size: 2rem;
+  --text-h2-size: 1.5rem;
+  --text-h3-size: 1.25rem;
+  --text-heading-line: 1.4;
+  --text-heading-spacing: 0.02em;
+  --text-heading-margin-bottom: var(--space-md);
+
+  /* ─── Spacing (only these 5 values) ─── */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  /* ─── Layout ─── */
+  --layout-workspace-width: 70%;
+  --layout-panel-width: 30%;
+  --layout-gap: var(--space-md);
+
+  /* ─── Components ─── */
+  --radius: 4px;
+  --transition-duration: 180ms;
+  --transition-ease: ease-in-out;
+
+  --input-border: 1px solid #ddd;
+  --input-border-focus: 1px solid var(--color-accent);
+  --card-border: 1px solid rgba(17, 17, 17, 0.08);
+
+  /* ─── Buttons ─── */
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-text: #F7F6F3;
+  --btn-primary-hover-bg: #6d0000;
+  --btn-secondary-border: 1px solid var(--color-text);
+  --btn-secondary-text: var(--color-text);
+  --btn-secondary-hover-bg: rgba(17, 17, 17, 0.06);
+}
